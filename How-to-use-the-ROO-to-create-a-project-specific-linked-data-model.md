@@ -5,7 +5,7 @@ What is being delivered
 * A visualization of the project specific data model for non OWL experts
 * A mapping file for D2R for a CSV data file
 
-The running example here is a request by a collaborator to use the Varian Learning Portal to learn and validate a model. 
+The running example here is a request by a collaborator to use the Varian Learning Portal to learn and validate a model for non-small-cell-lung-cancer. 
 
 # 1. Understand the data and get a dummy set / sample
 The user(s) need to define what date they want to be made linked. Data elements, units, ranges and context (e.g. that the research is done in a selected patient group) need to be defined.
@@ -20,8 +20,11 @@ _For patients with non-small-cell-lung-cancer:_
 
 Make or ask for a csv file with some (fake) data that captures the ranges. This will be later used to develop and show the mapping. An example can be found here.
 
-# 2. Create a subset of the ROO, add project specific classes and properties and create individuals 
-create a project specific uri 
+# 2. Create a subset of the ROO, add project specific classes and properties and create individuals
+1. Using Protégé load the ROO 
+1. Save the ROO as a new ontology using the Turtle format (Protégé seems to handle individuals better that way) e.g. [myproject].ttl 
+1. Change the ontology IRI to a project specific one e.g. http://www.cancerdata.org/roo/datamodel/project/[myproject]. Do not change the ROO entities (say no to this question that Protégé asks).
+1. In the File->Preferences menu select Active ontology IRI and User Supplied Name (this makes visualization later easier)
 make sure new entitiy is on label (not number) as that will give issues later on in LD-VOWL
 note that individuals need to be subclasses of the things you want to see
 make it for a single row of your data
@@ -38,3 +41,11 @@ jdbc driver for csv ([csvjdbc](http://csvjdbc.sourceforge.net/))
 Database to RDF mapping engine ([d2rq](http://d2rq.org/)
 Protégé
 Blazegraph
+
+
+
+1. In the Refactor menu, select Copy/move/delete axioms, Axioms by definition and select the entities you need
+1. Copy axioms to existing ontology and choose the one you just created
+Repeat until you have all axioms you want for the data model
+ 
+   a. Axioms
