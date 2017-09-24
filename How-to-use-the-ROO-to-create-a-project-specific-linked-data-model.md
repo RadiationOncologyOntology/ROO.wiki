@@ -34,7 +34,8 @@ Create your data model:
 * Assert individuals for all sibling classes (e.g. ECOG0-4) and assert again the subClassOf the parent class 
 * Link the individuals up with the properties you selected
 * State date properties and data types 
-* Ontograf cavisualization
+* Ontograf can help with visualization
+[[/images/ontograf.png|Ontograf]]
 
 # 3. Check in LD-VOWL
 
