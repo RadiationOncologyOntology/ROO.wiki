@@ -1,0 +1,232 @@
+@prefix map: <#> .
+@prefix db: <> .
+@prefix vocab: <vocab/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix d2rq: <http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#> .
+@prefix jdbc: <http://d2rq.org/terms/jdbc/> .
+@prefix roo: <http://www.cancerdata.org/roo/> .
+@prefix ncit:<http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#> .
+@prefix uo: <http://purl.obolibrary.org/obo/>.
+@prefix icd: <http://purl.bioontology.org/ontology/ICD10/>.
+@prefix icdcm: <http://purl.bioontology.org/ontology/ICD10CM/>.
+@prefix time: <http://www.w3.org/2006/time#>.
+@prefix ctcae: <http://ncicb.nci.nih.gov/xml/owl/EVS/ctcae.owl#>.
+@prefix fma: <http://purl.org/sig/ont/fma/>.
+
+
+map:database a d2rq:Database;
+	d2rq:jdbcDriver "org.relique.jdbc.csv.CsvDriver";
+	d2rq:jdbcDSN "jdbc:relique:csv:D:/"; #cfill in the directory of the csv file
+	.
+
+# patient
+map:patient a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "patient/@@data.id|urlify@@";
+	d2rq:class ncit:C16960; #patient;
+	.
+
+# disease
+map:diseaseResource a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "disease/@@data.id|urlify@@";
+	d2rq:class ncit:C2926;	#NSCLC
+	.
+	
+# link patient to disease
+map:patientDiseaseResourceBridge a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:patient;
+	d2rq:property roo:100008;
+	d2rq:refersToClassMap map:diseaseResource;	
+	.
+	
+############################################
+# Survival status
+############################################
+
+map:patientSurvivalResource a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "survival/@@data.id|urlify@@";
+	d2rq:class roo:100014;	#survivaltime
+	.
+	
+# link patient to survival status
+map:patientSurvivalResourceBridge a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:patient;
+	d2rq:property roo:100311;
+	d2rq:refersToClassMap map:patientSurvivalResource;
+	.
+	
+# Set the survival status (rdf type) for the resource
+map:survivalTypeStage a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:patientSurvivalResource;
+	d2rq:property rdf:type;
+	d2rq:uriColumn "data.survival";
+	d2rq:translateWith map:survivalMapping;
+	.
+
+#lookup mapping
+map:survivalMapping a d2rq:TranslationTable;
+    d2rq:translation [ d2rq:databaseValue "0"; d2rq:rdfValue <http://www.cancerdata.org/roo/datamodel/project/gilles#SurvivalTimeLessThanOneYear>; ];
+	d2rq:translation [ d2rq:databaseValue "1"; d2rq:rdfValue <http://www.cancerdata.org/roo/datamodel/project/gilles#SurvivalTimeGreaterOrEqualThanOneYear>; ];
+	.
+	
+
+############################################
+# ECOG performance status
+############################################
+
+map:patientEcogResource a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "ecog/@@data.id|urlify@@";
+	d2rq:class ncit:C105721; #ECOG
+	.
+	
+# link patient to ecog status
+map:patientEcogResourceBridge a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:patient;
+	d2rq:property roo:100218;
+	d2rq:refersToClassMap map:patientEcogResource;
+	.
+	
+# Set the ecog status (rdf type) for the resource
+map:ecogTypeStage a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:patientEcogResource;
+	d2rq:property rdf:type;
+	d2rq:uriColumn "data.ecog";
+	d2rq:translateWith map:ecogMapping;
+	.
+
+#lookup mapping 
+map:ecogMapping a d2rq:TranslationTable;
+    d2rq:translation [ d2rq:databaseValue "0"; d2rq:rdfValue ncit:C105722; ];
+	d2rq:translation [ d2rq:databaseValue "1"; d2rq:rdfValue ncit:C105723; ];
+	d2rq:translation [ d2rq:databaseValue "2"; d2rq:rdfValue ncit:C105725; ];
+	d2rq:translation [ d2rq:databaseValue "3"; d2rq:rdfValue ncit:C105726; ];
+	d2rq:translation [ d2rq:databaseValue "4"; d2rq:rdfValue ncit:C105727; ];
+	d2rq:translation [ d2rq:databaseValue "5"; d2rq:rdfValue ncit:C105728; ];
+	.
+	
+
+############################################
+# Add radiation treatment and mean heart dose and ptv volume
+############################################
+
+#create Radiation therapy object 
+map:rtResource a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "rt/@@data.id|urlify@@";
+	d2rq:class ncit:C15313;
+	.
+	
+# link radiotherapy resource to patient
+map:patientRtBridge a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:patient;
+	d2rq:property roo:100301;
+	d2rq:refersToClassMap map:rtResource;
+	.
+
+## mean heart dose	
+#create heartroi resource therapy object
+map:heartroiResource a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "heartroi/@@data.id|urlify@@";
+	d2rq:class roo:100129;
+	.
+	
+# link heartroi resource to radiotherapy resource
+map:heartroiBridge a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:rtResource;
+	d2rq:property roo:100040;
+	d2rq:refersToClassMap map:heartroiResource;
+	.
+
+#create mhd object
+map:mhdResource a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "mhd/@@data.id|urlify@@";
+	d2rq:class roo:100361;
+	.
+
+# link mhd resource to ptv resource
+map:mhdBridge a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:heartroiResource;
+	d2rq:property roo:100040;
+	d2rq:refersToClassMap map:mhdResource;
+	.
+	
+#add the actual mhd value
+map:mhdResourceValue a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:mhdResource;
+	d2rq:property roo:100042;
+	d2rq:sqlExpression "data.mhd";
+	d2rq:datatype xsd:decimal;
+	.
+	
+#create mhd unit object
+map:mhdResourceUnit a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "mhdUnit/@@data.id|urlify@@";
+	d2rq:class uo:UO_0000134; #gray
+	.
+	
+# link mhd unit resource to mhd resource
+map:mhdUnitBridge a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:mhdResource;
+	d2rq:property roo:100027;
+	d2rq:refersToClassMap map:mhdResourceUnit;
+	.
+	
+## PTV volume	
+#create ptv resource therapy object
+map:ptvResource a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "ptv/@@data.id|urlify@@";
+	d2rq:class roo:100600;
+	.
+	
+# link ptv resource to radiotherapy resource
+map:ptvBridge a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:rtResource;
+	d2rq:property roo:100040;
+	d2rq:refersToClassMap map:ptvResource;
+	.
+
+#create ptvVolume object
+map:ptvVolumeResource a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "ptvVolume/@@data.id|urlify@@";
+	d2rq:class ncit:C25335;
+	.
+
+# link ptvVolume resource to ptv resource
+map:ptvVolumeBridge a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:ptvResource;
+	d2rq:property roo:100315;
+	d2rq:refersToClassMap map:ptvVolumeResource;
+	.
+	
+#add the actual ptvVolume value
+map:ptvVolumeResourceValue a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:ptvVolumeResource;
+	d2rq:property roo:100042;
+	d2rq:sqlExpression "data.ptv1volume";
+	d2rq:datatype xsd:decimal;
+	.
+	
+#create ptvVolume unit object
+map:ptvVolumeResourceUnit a d2rq:ClassMap;
+	d2rq:dataStorage map:database;
+	d2rq:uriPattern "ptvVolumeUnit/@@data.id|urlify@@";
+	d2rq:class uo:UO_0000097; #cc
+	.
+	
+# link ptvVolume unit resource to ptvVolume resource
+map:ptvVolumeUnitBridge a d2rq:PropertyBridge;
+	d2rq:belongsToClassMap map:ptvVolumeResource;
+	d2rq:property roo:100027;
+	d2rq:refersToClassMap map:ptvVolumeResourceUnit;
+	.
+
