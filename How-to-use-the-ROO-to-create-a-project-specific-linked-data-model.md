@@ -34,9 +34,11 @@ Create your data model:
 * Assert individuals for all sibling classes (e.g. ECOG0-4) and assert again the subClassOf the parent class 
 * Link the individuals up with the properties you selected
 * State date properties and data types 
-* Ontograf can help with visualization
+* Ontograf can help with visualization, but it cannot be saved or exported
 [[ontograf.PNG]]
-# 3. Check in LD-VOWL
+
+# 3. Load data model in a SPARQL endpoint
+* Upload your data model turtle file to a public SPARQL endpoint (at the moment I can't get LD-VOWL to work on localhost)
 
 # 4. Make mapping file to csv
 
