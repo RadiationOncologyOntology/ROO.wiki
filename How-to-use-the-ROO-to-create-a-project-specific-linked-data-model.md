@@ -35,7 +35,7 @@ Create your data model:
 * Link the individuals up with the properties you selected
 * State date properties and data types 
 * Ontograf can help with visualization
-![](images/ontograf.png)
+![](ontograf.png)
 # 3. Check in LD-VOWL
 
 # 4. Make mapping file to csv
