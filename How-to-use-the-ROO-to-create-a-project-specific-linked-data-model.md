@@ -18,7 +18,7 @@ _For patients with non-small-cell-lung-cancer:_
 * _- Survival at one year (true or false)_
 * _- ECOG performance status (ECOG 0-4)_
 
-Make or ask for a csv file with some (fake) data that captures the ranges. This will be later used to develop and show the mapping. An example can be found here.
+Make or ask for a csv file with some (fake) data that captures the ranges. This will be later used to develop and show the mapping. An example can be found here: [sample data](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/ROO/files/data.csv).
 
 ## 2. Create a copy of the ROO, add project specific entities 
 1. Using Protégé load the ROO 
@@ -36,6 +36,8 @@ Create your data model:
 * State date properties and data types 
 * Ontograf can help with visualization, but it cannot be saved or exported
 [[ontograf.PNG]]
+
+link
 
 # 3. Load data model in a SPARQL endpoint
 * Upload your data model turtle file to a public SPARQL endpoint (at the moment I can't get LD-VOWL to work on localhost)
