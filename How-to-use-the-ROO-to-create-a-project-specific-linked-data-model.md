@@ -18,7 +18,7 @@ _For patients with non-small-cell-lung-cancer:_
 * _- Survival at one year (true or false)_
 * _- ECOG performance status (ECOG 0-4)_
 
-Make or ask for a csv file with some (fake) data that captures the ranges. This will be later used to develop and show the mapping. An example can be found here: [sample data](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/ROO/files/data.csv).
+Make or ask for a csv file with some (fake) data that captures the ranges. This will be later used to develop and show the mapping. An example can be found here: [sample data](/files/data.csv).
 
 ## 2. Create a copy of the ROO, add project specific entities 
 1. Using Protégé load the ROO 
@@ -35,7 +35,7 @@ Create your data model:
 * Link the individuals up with the properties you selected
 * State date properties and data types 
 * Ontograf can help with visualization, but it cannot be saved or exported
-[[ontograf.PNG]]
+[[images/ontograf.PNG]]
 
 link
 
