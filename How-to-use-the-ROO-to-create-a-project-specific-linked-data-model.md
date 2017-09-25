@@ -7,6 +7,14 @@ What is being delivered
 
 The running example here is a request by a collaborator to use the Varian Learning Portal to learn and validate a model for non-small-cell-lung-cancer. 
 
+## Prerequisites
+* JDBC driver for csv: ([csvjdbc](http://csvjdbc.sourceforge.net/))
+* Database to RDF mapping engine ([D2RQ](http://d2rq.org/))
+* JDBC driver for csv jar included in the lib\db-drivers folder of D2RQ
+* Protégé recent version: ([Protégé](https://protege.stanford.edu/))
+* LD-VOWL: ([LD-VOWL](http://vowl.visualdataweb.org/ldvowl.html))
+* A public SPARQL endpoint available for uploading 
+
 ## 1. Understand the data and get a dummy set / sample
 The user(s) need to define what date they want to be made linked. Data elements, units, ranges and context (e.g. that the research is done in a selected patient group) need to be defined.
 In our example the request was for the following data elements:
@@ -18,7 +26,7 @@ _For patients with non-small-cell-lung-cancer:_
 * _- Survival at one year (true or false)_
 * _- ECOG performance status (ECOG 0-4)_
 
-Make or ask for a csv file with some (fake) data that captures the ranges. This will be later used to develop and show the mapping. An example can be found here: [sample data](/files/data.csv).
+Make or ask for a csv file with some (fake) data that captures the ranges. This will be later used to develop and show the mapping. An example can be found here: [sample data](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/ROO/files/data.csv).
 
 ## 2. Create a copy of the ROO, add project specific entities 
 1. Using Protégé load the ROO 
@@ -39,23 +47,21 @@ Create your data model:
 
 link
 
-# 3. Load data model in a SPARQL endpoint
-* Upload your data model turtle file to a public SPARQL endpoint (at the moment I can't get LD-VOWL to work on localhost)
+## 4. Load data model in a SPARQL endpoint and visualize using LD-VOWL
+* Upload your data model turtle file to a SPARQL endpoint (at the moment I can't get LD-VOWL to work on localhost)
+* Open index.html in the LD-VOWL folder
+* Fill in your endpoint (e.g. http://sparql.cancerdata.org/namespace/gilles/sparql)
+* In settings 
+   * make sure you have number of classes at 100 (or more) 
+   * include http://www.w3.org/2002/07/owl#NamedIndividual as a blacklisted Class (otherwise these will dominate in the visualization) 
+* Click visualize and check your data model
 
-# 4. Make mapping file to csv
+## 5. Make the DW2RQ mapping and upload additional triples
+* Using the VOWL visualization make a mapping file. Example can be found here: [sample mapping](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/ROO/files/mapping.ttl)
+* Dump the triples using D2RQ as ttl and upload to the SPARQL endpoint
+* Re-visualize and check (step 4) the data model with LD-VOWL
 
-# 5. Check in LD-VOWL
-
-Prerequisites
-jdbc driver for csv ([csvjdbc](http://csvjdbc.sourceforge.net/))
-Database to RDF mapping engine ([d2rq](http://d2rq.org/)
-Protégé
-Blazegraph
-
-
-
-1. In the Refactor menu, select Copy/move/delete axioms, Axioms by definition and select the entities you need
-1. Copy axioms to existing ontology and choose the one you just created
-Repeat until you have all axioms you want for the data model
- 
-   a. Axioms
+## 6. Communicate artefacts with user and data provider
+* OWL: A project specific data model in OWL
+* LD-VOWL: A visualization of the project specific data model for non OWL experts
+* D2RQ and CSV: A mapping file for D2R for a CSV data file
