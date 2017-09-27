@@ -1,0 +1,350 @@
+@prefix icdcm:   <http://purl.bioontology.org/ontology/ICD10CM/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix icd:     <http://purl.bioontology.org/ontology/ICD10/> .
+@prefix roo:     <http://www.cancerdata.org/roo/> .
+@prefix ncit:    <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix vocab:   <file:///D:/JavaPrograms/d2rq-0.8.1/vocab/> .
+@prefix uo:      <http://purl.obolibrary.org/obo/> .
+@prefix time:    <http://www.w3.org/2006/time#> .
+@prefix fma:     <http://purl.org/sig/ont/fma/> .
+@prefix map:     <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#> .
+@prefix db:      <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl> .
+@prefix ctcae:   <http://ncicb.nci.nih.gov/xml/owl/EVS/ctcae.owl#> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolumeUnit/3>
+      a       uo:UO_0000097 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#heartroi/2>
+      a       <http://www.cancerdata.org/roo/100129> ;
+      <http://www.cancerdata.org/roo/100040>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhd/2> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ecog/4>
+      a       ncit:C105727 , ncit:C105721 .
+
+<http://www.cancerdata.org/roo/100027>
+      a       rdf:Property .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#disease/5>
+      a       ncit:C2926 .
+
+ncit:C25335
+      a       rdfs:Class .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolume/2>
+      a       ncit:C25335 ;
+      <http://www.cancerdata.org/roo/100027>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolumeUnit/2> ;
+      <http://www.cancerdata.org/roo/100042>
+              "50"^^xsd:decimal .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhd/1>
+      a       <http://www.cancerdata.org/roo/100361> ;
+      <http://www.cancerdata.org/roo/100027>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhdUnit/1> ;
+      <http://www.cancerdata.org/roo/100042>
+              "10"^^xsd:decimal .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#patient/1>
+      a       ncit:C16960 ;
+      <http://www.cancerdata.org/roo/100008>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#disease/1> ;
+      <http://www.cancerdata.org/roo/100218>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ecog/1> ;
+      <http://www.cancerdata.org/roo/100301>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#rt/1> ;
+      <http://www.cancerdata.org/roo/100311>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#survival/1> .
+
+<http://www.cancerdata.org/roo/100042>
+      a       rdf:Property .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhd/5>
+      a       <http://www.cancerdata.org/roo/100361> ;
+      <http://www.cancerdata.org/roo/100027>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhdUnit/5> ;
+      <http://www.cancerdata.org/roo/100042>
+              12.3 .
+
+<http://www.cancerdata.org/roo/100361>
+      a       rdfs:Class .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#patient/5>
+      a       ncit:C16960 ;
+      <http://www.cancerdata.org/roo/100008>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#disease/5> ;
+      <http://www.cancerdata.org/roo/100218>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ecog/5> ;
+      <http://www.cancerdata.org/roo/100301>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#rt/5> ;
+      <http://www.cancerdata.org/roo/100311>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#survival/5> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#rt/4>
+      a       ncit:C15313 ;
+      <http://www.cancerdata.org/roo/100040>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#heartroi/4> , <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptv/4> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhdUnit/3>
+      a       uo:UO_0000134 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#survival/4>
+      a       <http://www.cancerdata.org/roo/datamodel/project/gilles#SurvivalTimeLessThanOneYear> , <http://www.cancerdata.org/roo/100014> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptv/2>
+      a       <http://www.cancerdata.org/roo/100600> ;
+      <http://www.cancerdata.org/roo/100315>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolume/2> .
+
+ncit:C2926
+      a       rdfs:Class .
+
+<http://www.cancerdata.org/roo/100600>
+      a       rdfs:Class .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#survival/2>
+      a       <http://www.cancerdata.org/roo/datamodel/project/gilles#SurvivalTimeLessThanOneYear> , <http://www.cancerdata.org/roo/100014> .
+
+rdf:type
+      a       rdf:Property .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ecog/1>
+      a       ncit:C105723 , ncit:C105721 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#heartroi/1>
+      a       <http://www.cancerdata.org/roo/100129> ;
+      <http://www.cancerdata.org/roo/100040>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhd/1> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolumeUnit/2>
+      a       uo:UO_0000097 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ecog/5>
+      a       ncit:C105722 , ncit:C105721 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#heartroi/5>
+      a       <http://www.cancerdata.org/roo/100129> ;
+      <http://www.cancerdata.org/roo/100040>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhd/5> .
+
+ncit:C105721
+      a       rdfs:Class .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolume/5>
+      a       ncit:C25335 ;
+      <http://www.cancerdata.org/roo/100027>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolumeUnit/5> ;
+      <http://www.cancerdata.org/roo/100042>
+              1000.1 .
+
+<http://www.cancerdata.org/roo/100301>
+      a       rdf:Property .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#disease/4>
+      a       ncit:C2926 .
+
+<http://www.cancerdata.org/roo/100014>
+      a       rdfs:Class .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolume/1>
+      a       ncit:C25335 ;
+      <http://www.cancerdata.org/roo/100027>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolumeUnit/1> ;
+      <http://www.cancerdata.org/roo/100042>
+              "1000"^^xsd:decimal .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptv/5>
+      a       <http://www.cancerdata.org/roo/100600> ;
+      <http://www.cancerdata.org/roo/100315>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolume/5> .
+
+uo:UO_0000134
+      a       rdfs:Class .
+
+ncit:C15313
+      a       rdfs:Class .
+
+uo:UO_0000097
+      a       rdfs:Class .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhd/4>
+      a       <http://www.cancerdata.org/roo/100361> ;
+      <http://www.cancerdata.org/roo/100027>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhdUnit/4> ;
+      <http://www.cancerdata.org/roo/100042>
+              7.3 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#rt/3>
+      a       ncit:C15313 ;
+      <http://www.cancerdata.org/roo/100040>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#heartroi/3> , <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptv/3> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhdUnit/4>
+      a       uo:UO_0000134 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#patient/2>
+      a       ncit:C16960 ;
+      <http://www.cancerdata.org/roo/100008>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#disease/2> ;
+      <http://www.cancerdata.org/roo/100218>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ecog/2> ;
+      <http://www.cancerdata.org/roo/100301>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#rt/2> ;
+      <http://www.cancerdata.org/roo/100311>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#survival/2> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptv/1>
+      a       <http://www.cancerdata.org/roo/100600> ;
+      <http://www.cancerdata.org/roo/100315>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolume/1> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#survival/3>
+      a       <http://www.cancerdata.org/roo/datamodel/project/gilles#SurvivalTimeGreaterOrEqualThanOneYear> , <http://www.cancerdata.org/roo/100014> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolumeUnit/5>
+      a       uo:UO_0000097 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#survival/1>
+      a       <http://www.cancerdata.org/roo/datamodel/project/gilles#SurvivalTimeGreaterOrEqualThanOneYear> , <http://www.cancerdata.org/roo/100014> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhdUnit/1>
+      a       uo:UO_0000134 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolumeUnit/1>
+      a       uo:UO_0000097 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ecog/2>
+      a       ncit:C105725 , ncit:C105721 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#heartroi/4>
+      a       <http://www.cancerdata.org/roo/100129> ;
+      <http://www.cancerdata.org/roo/100040>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhd/4> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#disease/3>
+      a       ncit:C2926 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolume/4>
+      a       ncit:C25335 ;
+      <http://www.cancerdata.org/roo/100027>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolumeUnit/4> ;
+      <http://www.cancerdata.org/roo/100042>
+              123.05 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#disease/2>
+      a       ncit:C2926 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhd/3>
+      a       <http://www.cancerdata.org/roo/100361> ;
+      <http://www.cancerdata.org/roo/100027>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhdUnit/3> ;
+      <http://www.cancerdata.org/roo/100042>
+              "5"^^xsd:decimal .
+
+<http://www.cancerdata.org/roo/100040>
+      a       rdf:Property .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhdUnit/5>
+      a       uo:UO_0000134 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#patient/3>
+      a       ncit:C16960 ;
+      <http://www.cancerdata.org/roo/100008>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#disease/3> ;
+      <http://www.cancerdata.org/roo/100218>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ecog/3> ;
+      <http://www.cancerdata.org/roo/100301>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#rt/3> ;
+      <http://www.cancerdata.org/roo/100311>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#survival/3> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#rt/2>
+      a       ncit:C15313 ;
+      <http://www.cancerdata.org/roo/100040>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#heartroi/2> , <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptv/2> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptv/4>
+      a       <http://www.cancerdata.org/roo/100600> ;
+      <http://www.cancerdata.org/roo/100315>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolume/4> .
+
+<http://www.cancerdata.org/roo/100129>
+      a       rdfs:Class .
+
+<http://www.cancerdata.org/roo/100315>
+      a       rdf:Property .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolumeUnit/4>
+      a       uo:UO_0000097 .
+
+<http://www.cancerdata.org/roo/100008>
+      a       rdf:Property .
+
+<http://www.cancerdata.org/roo/100218>
+      a       rdf:Property .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ecog/3>
+      a       ncit:C105726 , ncit:C105721 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#heartroi/3>
+      a       <http://www.cancerdata.org/roo/100129> ;
+      <http://www.cancerdata.org/roo/100040>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhd/3> .
+
+<http://www.cancerdata.org/roo/100311>
+      a       rdf:Property .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolume/3>
+      a       ncit:C25335 ;
+      <http://www.cancerdata.org/roo/100027>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolumeUnit/3> ;
+      <http://www.cancerdata.org/roo/100042>
+              "10"^^xsd:decimal .
+
+ncit:C16960
+      a       rdfs:Class .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#disease/1>
+      a       ncit:C2926 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhd/2>
+      a       <http://www.cancerdata.org/roo/100361> ;
+      <http://www.cancerdata.org/roo/100027>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhdUnit/2> ;
+      <http://www.cancerdata.org/roo/100042>
+              "12"^^xsd:decimal .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#patient/4>
+      a       ncit:C16960 ;
+      <http://www.cancerdata.org/roo/100008>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#disease/4> ;
+      <http://www.cancerdata.org/roo/100218>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ecog/4> ;
+      <http://www.cancerdata.org/roo/100301>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#rt/4> ;
+      <http://www.cancerdata.org/roo/100311>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#survival/4> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#rt/5>
+      a       ncit:C15313 ;
+      <http://www.cancerdata.org/roo/100040>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptv/5> , <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#heartroi/5> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#mhdUnit/2>
+      a       uo:UO_0000134 .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#rt/1>
+      a       ncit:C15313 ;
+      <http://www.cancerdata.org/roo/100040>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#heartroi/1> , <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptv/1> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptv/3>
+      a       <http://www.cancerdata.org/roo/100600> ;
+      <http://www.cancerdata.org/roo/100315>
+              <file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#ptvVolume/3> .
+
+<file:///D:/JavaPrograms/d2rq-0.8.1/data.ttl#survival/5>
+      a       <http://www.cancerdata.org/roo/datamodel/project/gilles#SurvivalTimeGreaterOrEqualThanOneYear> , <http://www.cancerdata.org/roo/100014> .
