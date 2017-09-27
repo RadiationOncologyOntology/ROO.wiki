@@ -44,8 +44,6 @@ Create your data model:
 * Ontograf might at some point help with visualization, but it cannot be saved or exported, and if you have too many properties it fails as well, the below was made after reducing the data model to only the properties under consideration)
 [[images/ontograf.PNG]]
 
-link
-
 ## 4. Load data model in a SPARQL endpoint and visualize using LD-VOWL
 * Upload your data model turtle file to a SPARQL endpoint (at the moment I can't get LD-VOWL to work on localhost)
 * Go to http://sparql.cancerdata.org/ld-vowl 
@@ -61,10 +59,10 @@ Something like the picture below should appear
 
 ## 5. Make the DW2RQ mapping and upload additional triples
 * Using the VOWL visualization make a mapping file. Example can be found here: [sample mapping](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/ROO/files/mapping.ttl)
-* Dump the triples using D2RQ as ttl and upload to the SPARQL endpoint
+* Dump the triples using D2RQ as Turtle (e.g. dump-rdf -o data.ttl -f TURTEL mapping.ttl) and upload to the SPARQL endpoint. An example results can be found here: [target triples](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/ROO/files/data.ttl).
 * Re-visualize and check (step 4) the data model with LD-VOWL
 
 ## 6. Communicate artefacts with user and data provider
 * OWL: A project specific data model in OWL
 * LD-VOWL: A visualization of the project specific data model for non OWL experts
-* D2RQ and CSV: A mapping file for D2R for a CSV data file
+* D2RQ, CSV and TURTLE: Source data, mapping, target triples 
