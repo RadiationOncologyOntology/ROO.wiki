@@ -12,7 +12,6 @@ The running example here is a request by a collaborator to use the Varian Learni
 * Database to RDF mapping engine ([D2RQ](http://d2rq.org/))
 * JDBC driver for csv jar included in the lib\db-drivers folder of D2RQ
 * Protégé recent version: ([Protégé](https://protege.stanford.edu/))
-* LD-VOWL: ([LD-VOWL](http://vowl.visualdataweb.org/ldvowl.html))
 * A public SPARQL endpoint available for uploading 
 
 ## 1. Understand the data and get a dummy set / sample
@@ -49,12 +48,16 @@ link
 
 ## 4. Load data model in a SPARQL endpoint and visualize using LD-VOWL
 * Upload your data model turtle file to a SPARQL endpoint (at the moment I can't get LD-VOWL to work on localhost)
-* Open index.html in the LD-VOWL folder
+* Go to http://sparql.cancerdata.org/ld-vowl 
 * Fill in your endpoint (e.g. http://sparql.cancerdata.org/namespace/gilles/sparql)
+* Click visualize
 * In settings 
    * make sure you have number of classes at 100 (or more) 
    * include http://www.w3.org/2002/07/owl#NamedIndividual as a blacklisted Class (otherwise these will dominate in the visualization) 
-* Click visualize and check your data model
+* Click stop, reload and check your data model
+* (Alternatively you can use LD-VOWL locally: ([LD-VOWL](http://vowl.visualdataweb.org/ldvowl.html)))
+Something like the picture below should appear
+[[images/ld-vowl.PNG]]
 
 ## 5. Make the DW2RQ mapping and upload additional triples
 * Using the VOWL visualization make a mapping file. Example can be found here: [sample mapping](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/ROO/files/mapping.ttl)
