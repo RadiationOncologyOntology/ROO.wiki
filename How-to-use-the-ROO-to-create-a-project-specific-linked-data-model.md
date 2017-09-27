@@ -42,7 +42,7 @@ Create your data model:
 * Assert individuals for all sibling classes (e.g. ECOG0-4) and assert again the subClassOf the parent class 
 * Link the individuals up with the properties you selected
 * State date properties and data types 
-* Ontograf can help with visualization, but it cannot be saved or exported
+* Ontograf might at some point help with visualization, but it cannot be saved or exported, and if you have too many properties it fails as well, the below was made after reducing the data model to only the properties under consideration)
 [[images/ontograf.PNG]]
 
 link
