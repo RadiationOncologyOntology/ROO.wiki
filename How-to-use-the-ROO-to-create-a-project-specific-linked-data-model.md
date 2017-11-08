@@ -59,7 +59,7 @@ Something like the picture below should appear
 
 ## 5. Make the DW2RQ mapping and upload additional triples
 * Using the VOWL visualization make a mapping file. Example can be found here: [sample mapping](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/ROO/files/mapping.ttl)
-* Dump the triples using D2RQ as Turtle (e.g. dump-rdf -o data.ttl -f TURTEL mapping.ttl) and upload to the SPARQL endpoint. An example results can be found here: [target triples](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/ROO/files/data.ttl).
+* Dump the triples using D2RQ as Turtle (e.g. dump-rdf -o data.ttl -f TURTLE mapping.ttl) and upload to the SPARQL endpoint. An example results can be found here: [target triples](https://raw.githubusercontent.com/wiki/RadiationOncologyOntology/ROO/files/data.ttl).
 * Re-visualize and check (step 4) the data model with LD-VOWL
 
 ## 6. Communicate artefacts with user and data provider
