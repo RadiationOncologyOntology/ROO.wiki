@@ -11,7 +11,7 @@ The running example here is a request by a collaborator to use the Varian Learni
 * JDBC driver for csv: ([csvjdbc](http://csvjdbc.sourceforge.net/))
 * Database to RDF mapping engine ([D2RQ](http://d2rq.org/))
 * JDBC driver for csv jar included in the lib\db-drivers folder of D2RQ
-* Protégé recent version: ([Protégé](https://protege.stanford.edu/))
+* Protégé 5.0.0 ([Protégé](https://protege.stanford.edu/)), note that Protege 5.2.0 has a bug saving ttl files so cannot be used
 * A public SPARQL endpoint available for uploading 
 
 ## 1. Understand the data and get a dummy set / sample
