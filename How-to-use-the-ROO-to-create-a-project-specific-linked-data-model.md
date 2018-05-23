@@ -37,7 +37,7 @@ Make or ask for a csv file with some (fake) data that captures the ranges. This 
 ## 3. Create data model through asserting individuals in Protégé 
 Create your data model:
 * Add for one patient all concepts you need as individuals
-* For sibling classes (e.g. ECOG0-4): Make sure you assert for individuals which have siblings, the subClassOf the parent class (otherwise the parent class is not visible later)
+* For sibling classes (e.g. ECOG0-4 are all sub classes of ECOG Performance Status): Make sure you assert for individuals which have siblings also the parent class (otherwise the parent class is not visible later)
 * Assert individuals for all sibling classes (e.g. ECOG0-4) and assert again the subClassOf the parent class 
 * Link the individuals up with the properties you selected
 * State date properties and data types 
@@ -52,6 +52,7 @@ Create your data model:
 * In settings 
    * make sure you have number of classes at 100 (or more) 
    * include http://www.w3.org/2002/07/owl#NamedIndividual as a blacklisted Class (otherwise these will dominate in the visualization) 
+* include http://www.w3.org/2002/07/owl#Axiom as a blacklisted Class
 * Click stop, reload and check your data model
 * (Alternatively you can use LD-VOWL locally: ([LD-VOWL](http://vowl.visualdataweb.org/ldvowl.html)))
 Something like the picture below should appear
